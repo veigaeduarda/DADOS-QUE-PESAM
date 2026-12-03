@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dados que pesam: mulheres em cárcere em Campinas</title>
+<style>
+:root{--bg:#f2f2f2;--card:#fff;--tx:#1a1a1a;--mut:#555;--ac:#ff7a1f;--ac2:#8e44ad;--bd:#ccc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b2b2b;--card:#3a3a3a;--tx:#f5f5f5;--mut:#bbb;--bd:#666}}
+:root[data-theme="dark"]{--bg:#2b2b2b;--card:#3a3a3a;--tx:#f5f5f5;--mut:#bbb;--bd:#666}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Poppins,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2em 0;text-transform:uppercase;letter-spacing:.02em}
+.tag{font-size:.75rem;letter-spacing:.15em;color:var(--mut);text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin:14px 0}
+.bar{height:6px;background:var(--bd);border-radius:4px;overflow:hidden;margin:8px 0 16px}
+.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+button{font:inherit;background:var(--ac);color:#111;border:0;border-radius:999px;padding:10px 20px;font-weight:600;cursor:pointer}
+button.alt{background:transparent;color:var(--tx);border:1px solid var(--bd);display:block;width:100%;text-align:left;border-radius:12px;margin:8px 0;font-weight:500}
+button.alt:hover{border-color:var(--ac)}
+button.ok{border-color:var(--ac);background:rgba(255,122,31,.15)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.big{font-size:2.4rem;font-weight:800;color:var(--ac);line-height:1.1}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:.9rem}
+.bars{margin:12px 0}
+.bars div{margin:6px 0;font-size:.85rem}
+.bars span{display:block;height:14px;border-radius:7px;margin-top:2px}
+.gridc{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:12px 0}
+.gridc b{aspect-ratio:1;border-radius:3px;background:var(--ac2);cursor:pointer;transition:background .2s}
+.gridc b.e{background:transparent;border:1px dashed var(--mut)}
+.gridc b.t{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.pg{display:grid;grid-template-columns:repeat(23,1fr);gap:2px;margin:12px 0}
+.pg i{--c:var(--bd);aspect-ratio:3/4;transition:background .4s;background:radial-gradient(circle at 50% 28%,var(--c) 0 22%,transparent 24%),radial-gradient(ellipse at 50% 100%,var(--c) 0 46%,transparent 48%)}
+.pg i.on{--c:var(--ac)}
+.pg i.z{--c:var(--mut)}
+.bk{background:transparent;color:var(--mut);border:0;padding:0 0 8px;font-weight:500;font-size:.9rem}
+a{color:var(--ac)}
+textarea{width:100%;min-height:110px;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px;margin:8px 0}
+.refs{padding-left:18px;font-size:.9rem}
+.refs li{margin:8px 0}
+.gridc b.c{background:var(--ac);border:1px solid var(--ac)}
+.qq{border-left:3px solid var(--ac);padding-left:12px;font-style:italic;margin:14px 0}
+.qq::before{content:"Os dados não respondem";display:block;font-style:normal;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.chs{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:12px 0;color:var(--mut)}
+.chs svg{width:100%;opacity:0;animation:fi .5s forwards}
+@keyframes fi{to{opacity:.85}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var Q=[
+{t:"No segundo semestre de 2025, qual a porcentagem de mulheres presas que têm pelo menos um filho?",v:84.13,u:"%",max:100,n:"440 das 523 mulheres."},
+{t:"Qual a porcentagem de mulheres presas que não concluíram o ensino médio?",v:63.14,u:"%",max:100,n:"Havia 101 com ensino médio incompleto e nenhuma participação registrada nessa modalidade."},
+{t:"Qual a porcentagem de mulheres presas que cumprem pena superior a 4 anos?",v:87.38,u:"%",max:100,n:"Dado do segundo semestre de 2025."},
+{t:"Em porcentagem, quanto a população da unidade cresceu entre o segundo semestre de 2023 e o segundo semestre de 2025?",v:117.92,u:"%",max:200,n:"Mais que dobrou em dois anos: de 240 para 523 mulheres."},
+{t:"Das 523 mulheres, quantas receberam visitas no segundo semestre de 2025?",v:201,u:" mulheres",max:523,n:"323 tinham visitantes cadastrados e 201 receberam visita."}
+];
+var S=[
+{h:"1. Ela chega",p:"Você é uma entre 523 mulheres na Penitenciária Feminina de Campinas, no segundo semestre de 2025. Quantas dessas mulheres têm filhos?",o:["Cerca de metade","Cerca de 3 em cada 4","Mais de 8 em cada 10"],c:2,r:"84,13% têm pelo menos um filho. Mais de 8 em cada 10 são mães."},
+{h:"2. A gravidez e o parto",p:"Entre 2017 e 2020, houve gestantes ou parturientes na unidade em todos os oito levantamentos semestrais. Nesse período, quantas celas ou dormitórios adequados para gestantes a unidade informou ter?",o:["Vários","Apenas um","Nenhum"],c:2,r:"Nenhum. No SISDEPEN, é a própria unidade que declara a sua infraestrutura. Ela informou não ter celas nem dormitórios adequados para gestantes até 2020 e só passou a declarar essa estrutura no primeiro semestre de 2021. Em nenhuma das 19 medições foi declarada creche, berçário ou centro materno-infantil."},
+{h:"3. Depois do parto",p:"Nas respostas abertas do SISDEPEN, o que a unidade informa que acontece depois do parto?",o:["Mãe e bebê ficam na unidade","Há transferência para outro estabelecimento prisional","A mulher é solta"],c:1,r:"A unidade informa que realiza transferências após o parto. No segundo semestre de 2025, 93,87% das entradas (429 de 457) foram por transferência."},
+{h:"4. As visitas",p:"Se todas as 323 mulheres com visitantes cadastrados fossem mães, quantas mães ainda ficariam sem nenhum visitante cadastrado?",o:["Nenhuma","Pelo menos 117","Cerca de 20"],c:1,r:"440 mães − 323 com visitantes = pelo menos 117 mães sem visitante cadastrado. Só 201 mulheres receberam visita."},
+{h:"5. Estudo e trabalho",p:"No segundo semestre de 2025, 101 mulheres tinham o ensino médio incompleto. Quantas delas aparecem nos registros como estudando o ensino médio dentro da unidade?",o:["Todas","Cerca de metade","Nenhuma"],c:2,r:"Nenhuma. Os registros de educação mostram aulas de alfabetização e de ensino fundamental, mas o ensino médio aparece uma única vez em toda a série, no primeiro semestre de 2019. Entre as trabalhadoras, 70,10% recebem menos de ¾ do salário mínimo."}
+];
+var QS=["Quem cuida dos filhos dessas mulheres?","Como é viver uma gravidez numa unidade sem estrutura para isso?","O que acontece com a rede de apoio que ela construiu com as outras presas quando é transferida para um ambiente novo?","Como uma mãe atravessa o dia de visita em que ninguém aparece?","O que uma mulher aprende, ou deixa de aprender, enquanto cumpre a pena?"];
+var PQ=["Quem são elas, além do número?","Onde estão os filhos dessas 440 mães?","Quem não aparece nessa lista de visitantes?","Como é esperar por uma visita que não vem?"];
+var app=document.getElementById("app");
+var hist=[],cur=null,tc=0,D=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");
+Object.defineProperty(app,"innerHTML",{get:function(){return D.get.call(this)},set:function(h){if(cur)hist.push(cur);cur={html:h,st:JSON.stringify(st)};D.set.call(this,h);window.scrollTo(0,0)}});
+function back(){if(!hist.length)return;var p=hist.pop();cur=p;st=JSON.parse(p.st);tc=0;D.set.call(app,p.html);window.scrollTo(0,0)}
+var st={ph:0,i:0,sc:0,diffs:[]};
+function f(n){return String(n).replace(".",",")}
+function head(label,pct){return (cur?'<button class="bk" onclick="back()">← Voltar</button>':'')+'<div class="tag">Feminismo de Dados · Campinas–SP</div><h1>Dados que pesam</h1><div class="mut">'+label+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'}
+function intro(){hist=[];cur=null;
+app.innerHTML=head("Dados do SISDEPEN, segundo semestre de 2016 ao segundo semestre de 2025",0)+'<div class="card"><p>Dois desafios: <b>adivinhe o dado</b> e depois <b>percorra a linha do tempo de uma mãe</b> no cárcere.</p><p class="mut">A personagem é uma composição feita a partir de dados agregados da Penitenciária Feminina de Campinas. Não representa uma pessoa real.</p><button onclick="quiz()">Começar</button></div>'}
+function quiz(){
+var q=Q[st.i];
+app.innerHTML=head("Parte 1 · Adivinhe o dado · "+(st.i+1)+"/"+Q.length,(st.i/Q.length)*50)+'<div class="card"><p><b>'+q.t+'</b></p><div class="big" id="val">0'+q.u+'</div><input type="range" id="sl" min="0" max="'+q.max+'" step="'+(q.max>200?1:0.5)+'" value="0" oninput="document.getElementById(\'val\').textContent=f(this.value)+\''+q.u+'\'"><br><br><button onclick="reveal()">Revelar</button></div>'}
+function reveal(){
+var q=Q[st.i],g=parseFloat(document.getElementById("sl").value),d=Math.abs(g-q.v)/q.max;
+st.diffs.push(d);
+var m=Math.max(g,q.v);
+app.innerHTML=head("Parte 1 · Adivinhe o dado · "+(st.i+1)+"/"+Q.length,((st.i+1)/Q.length)*50)+'<div class="card"><p><b>'+q.t+'</b></p><div class="row"><span class="mut">Seu palpite</span><b>'+f(g)+q.u+'</b></div><div class="row"><span class="mut">Dado real</span><span class="big">'+f(q.v)+q.u+'</span></div><div class="bars"><div>Palpite<span style="width:'+(g/m*100)+'%;background:var(--bd)"></span></div><div>Real<span style="width:'+(q.v/m*100)+'%;background:var(--ac)"></span></div></div><p class="mut">'+q.n+'</p><button onclick="nextQ()">Continuar</button></div>'}
+function nextQ(){st.i++;if(st.i<Q.length)quiz();else{st.i=0;story0()}}
+function story0(){
+var avg=st.diffs.reduce(function(a,b){return a+b},0)/st.diffs.length;
+var msg=avg<0.1?"Você chegou perto dos dados.":avg<0.25?"Alguns dados te surpreenderam?":"Boa parte dos dados estava longe do que você imaginava. É isso que a invisibilidade faz.";
+app.innerHTML=head("Fim da parte 1",50)+'<div class="card"><p><b>'+msg+'</b></p><p>Agora, a parte 2: a linha do tempo de uma mãe. Em cada etapa, escolha o que você acha que os dados mostram.</p><button onclick="story()">Seguir a linha do tempo</button></div>'}
+function story(){
+var s=S[st.i];
+app.innerHTML=head("Parte 2 · Linha do tempo de uma mãe · "+(st.i+1)+"/"+S.length,50+(st.i/S.length)*50)+'<div class="card"><div class="tag">'+s.h+'</div><p>'+s.p+'</p>'+s.o.map(function(o,k){return '<button class="alt" onclick="ans('+k+')">'+o+'</button>'}).join("")+'</div>'}
+function ans(k){
+var s=S[st.i],ok=k==s.c;if(ok)st.sc++;
+app.innerHTML=head("Parte 2 · Linha do tempo de uma mãe · "+(st.i+1)+"/"+S.length,50+((st.i+1)/S.length)*50)+'<div class="card"><div class="tag">'+s.h+'</div><p>'+s.p+'</p>'+s.o.map(function(o,j){return '<button class="alt'+(j==s.c?' ok':'')+'" disabled>'+o+'</button>'}).join("")+'<p><b>'+(ok?"Você acertou. ":"Não era essa. ")+'</b>'+s.r+'</p><p class="qq">'+QS[st.i]+'</p><button onclick="nextS()">Continuar</button></div>'}
+function nextS(){st.i++;if(st.i<S.length)story();else pict(0)}
+var L=[{n:523,t:"Cada figura é uma mulher.",d:"É a população da Penitenciária Feminina de Campinas no segundo semestre de 2025."},{n:440,t:"440 delas são mães.",d:"84,13% têm pelo menos um filho."},{n:323,t:"323 têm visitantes cadastrados.",d:"Mesmo que todas elas fossem mães, ao menos 117 mães ficariam sem nenhum visitante cadastrado."},{n:201,t:"201 receberam visita.",d:"Para as outras 322, não há registro de visita naquele semestre."}];
+function pict(k){var l=L[k],h="";for(var i=0;i<523;i++)h+='<i class="'+(k==0?'z':(i<l.n?'on':''))+'"></i>';
+app.innerHTML=head("Cada figura é uma mulher",100)+'<div class="card"><div class="big">'+l.n+'</div><p><b>'+l.t+'</b></p><div class="pg">'+h+'</div><p>'+l.d+'</p><p class="qq">'+PQ[k]+'</p><p class="mut">Ilustração de quantidades: a posição de cada figura é arbitrária. Os dados são agregados e não identificam ninguém.</p><button onclick="'+(k<L.length-1?'pict('+(k+1)+')':'chairs()')+'">'+(k<L.length-1?'Continuar':'Ir para o final')+'</button></div>'}
+function chairs(){var h="";for(var i=0;i<239;i++)h+='<svg viewBox="0 0 24 24" style="animation-delay:'+(i*12)+'ms"><use href="#ch"/></svg>';
+app.innerHTML=head("A sala de visitas",100)+'<svg width="0" height="0" style="position:absolute"><symbol id="ch" viewBox="0 0 24 24"><path d="M7 3v9h10V3M6 12h12v3H6zM8 15l-1 6M16 15l1 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg><div class="card"><div class="big">239</div><p><b>cadeiras vazias na sala de visitas.</b></p><div class="chs">'+h+'</div><p>São 440 mães e apenas 201 mulheres receberam visita. Mesmo que todas as visitadas fossem mães, ao menos 239 mães não receberam visita naquele semestre.</p><p class="qq">Como é esperar por uma visita que não chega?</p><button onclick="end()">Ir para o final</button></div>'}
+var G=["Quem cuida dos filhos dessas mulheres?","Que laços de afeto e de apoio se formam entre elas, inclusive amorosos?","Como é viver a solidão da prisão?","Que caminhos levaram cada uma até ali?","Como foi o parto, e o que veio depois?","O que elas diriam, se alguém perguntasse?"];
+function sendFb(){var v=document.getElementById("fb").value.trim(),m=document.getElementById("fm");if(!v){m.textContent="Escreva algo antes de enviar.";return}var a=document.createElement("a");a.href="mailto:"+["e299549","dac.unicamp.br"].join("@")+"?subject="+encodeURIComponent("Feedback do jogo: Dados que pesam")+"&body="+encodeURIComponent(v);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();m.textContent="Abrimos o seu app de e-mail com a mensagem pronta. É só enviar. Obrigada!"}
+function tap(el){if(el.classList.contains("c"))return;el.classList.remove("t");void el.offsetWidth;el.classList.add("c","t");tc++;document.getElementById("tp").innerHTML='<span class="mut">'+tc+' de 70 lacunas coloridas</span><br>'+G[(tc-1)%G.length]+(tc==70?'<br><br><b>Colorir mostra o que falta, mas não preenche o dado. O que falta continua sem registro até alguém perguntar, ouvir e registrar.</b>':'')}
+function end(){
+tc=0;var h="";for(var i=0;i<100;i++){var e=(i*37)%100>=30;h+='<b class="'+(e?'e':'')+'"'+(e?' onclick="tap(this)"':'')+'></b>'}
+var L1=function(u,x){return '<li><a href="'+u+'" target="_blank" rel="noopener">'+x+'</a></li>'};
+app.innerHTML=head("Fim",100)+'<div class="card"><p>Você acertou <b>'+st.sc+' de '+S.length+'</b> etapas da linha do tempo.</p><p><b>O que os dados não contam?</b></p><p>Na base do SISDEPEN, <b>70,26% das células estão vazias</b>. Cada quadrado equivale a 1% da base (valores arredondados): os roxos são informação registrada e os tracejados são lacunas. <b>Toque nas lacunas para colorir.</b></p><div class="gridc">'+h+'</div><p id="tp" class="qq">Toque em um quadrado tracejado.</p></div><div class="card"><p><b>Para ir além</b></p><p class="mut">Drogas são 55,3% das incidências penais registradas na unidade no segundo semestre de 2025. Para ouvir o que está por trás desse número:</p><ul class="refs">'+L1("https://radionovelo.com.br/originais/apresenta/sem-saida/","Podcast Rádio Novelo, “Sem saída”: o foco do episódio é a saidinha, mas a mulher que a repórter acompanha é uma mãe solo que passou a guardar drogas em casa para pagar o aluguel e sustentar os filhos, sem ver outras perspectivas.")+'</ul><p class="mut">Uma iniciativa:</p><ul class="refs">'+L1("https://www.gov.br/mj/pt-br/assuntos/sua-seguranca/seguranca-publica/dgfnsp/convive","Convive – Centro Comunitário pela Vida (Ministério da Justiça e Segurança Pública): iniciativa de prevenção da violência e de redução da criminalidade e das desigualdades, com projeto padrão concebido pela Secretaria Nacional de Políticas Penais (Senappen).")+'</ul><p class="mut">Leituras:</p><ul class="refs">'+L1("https://www.generonumero.media/reportagens/adoecimento-mulheres-encarceradas-negras/","Reportagem da Gênero e Número sobre o adoecimento de mulheres encarceradas negras")+L1("https://www.scielo.br/j/csc/a/PpqmzBJWf5KMTfzT37nt5Bk/?lang=pt","Nascer na prisão: gestação e parto atrás das grades no Brasil (Ciência & Saúde Coletiva)")+L1("https://pepsic.bvsalud.org/scielo.php?script=sci_arttext&pid=S2359-07692020000300006","Figueiredo, A. C. C.; Granja, R. P. G. (2020). Laços familiares e afetivo-sexuais de mulheres nas prisões brasileiras e portuguesas. Revista Subjetividades")+L1("https://dx.doi.org/10.31892/rbpab2525-426X.2021.v7.n20.p82-95","Paixão, A. de F. Amor entre mulheres: afetividades e violência no contexto prisional. Revista Brasileira de Psicologia e Análise do Comportamento")+'</ul></div><div class="card"><p><b>O que podemos melhorar neste jogo?</b></p><p class="mut">Escreva pra gente!</p><textarea id="fb" placeholder="Suas ideias, críticas e sugestões"></textarea><button onclick="sendFb()">Enviar por e-mail</button><p id="fm" class="mut"></p><button class="alt" onclick="st={ph:0,i:0,sc:0,diffs:[]};intro()">Jogar de novo</button></div>'}
+intro();
+</script>
+</body>
+</html>
